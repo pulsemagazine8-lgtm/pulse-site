@@ -1,6 +1,9 @@
 [
-  { "group": "Leadership", "name": "Your name here", "role": "Editor-in-Chief", "bio": "Year, major, and a sentence about you.", "photo": "" },
-  { "group": "Leadership", "name": "Your name here", "role": "Managing Editor", "bio": "Year, major, and a sentence about you.", "photo": "" },
-  { "group": "Editorial", "name": "Your name here", "role": "Senior Editor", "bio": "Year, major, and a sentence about you.", "photo": "" },
-  { "group": "Design", "name": "Your name here", "role": "Design Director", "bio": "Year, major, and a sentence about you.", "photo": "" }
+  { "group": "Leadership 2026-27", "name": "Sarina Zhao", "role": "Editor-in-Chief", "bio": "4th year", "photo": "" },
+  { "group": "Leadership 2026-27", "name": "Tara Kedda", "role": "Editor-in-Chief", "bio": "4th year", "photo": "" },
+  { "group": "Leadership 2026-27", "name": "Ene Ochonu", "role": "Editor-in-Chief", "bio": "4th year", "photo": "" },
+  { "group": "Leadership 2026-27", "name": "Abigail Ngan", "role": "Director of Logistics & Chief of Production", "bio": "3rd year", "photo": "" },
+  { "group": "Editorial Heads Fall 2026", "name": "Laya Raj", "role": "Senior Editor", "bio": "3rd year", "photo": "" },
+  { "group": "Editorial Heads Fall 2026", "name": "Selorm Dente", "role": "Senior Editor", "bio": "3rd year", "photo": "" },
+  { "group": "Editorial Heads Fall 2026", "name": "Yubin Xie", "role": "Senior Editor", "bio": "2nd year", "photo": "" }
 ]
