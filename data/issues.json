@@ -5,12 +5,5 @@
     "date": "2026-05-20",
     "description": "Changes; Pulse's Volume 12. Issue 1. Spring 2026 Issue of our Medical Magazine. Enjoy Reading!",
     "file": "issues/spring-2026-2026-05-20.pdf"
-  },
-  {
-    "id": "sample-issue",
-    "title": "Sample Issue",
-    "date": "2026-12-01",
-    "description": "A placeholder to show how the flipbook works.",
-    "file": "issues/sample-issue.pdf"
   }
 ]
