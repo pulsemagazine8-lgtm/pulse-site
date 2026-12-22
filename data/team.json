@@ -1,0 +1,6 @@
+[
+  { "group": "Leadership", "name": "Your name here", "role": "Editor-in-Chief", "bio": "Year, major, and a sentence about you.", "photo": "" },
+  { "group": "Leadership", "name": "Your name here", "role": "Managing Editor", "bio": "Year, major, and a sentence about you.", "photo": "" },
+  { "group": "Editorial", "name": "Your name here", "role": "Senior Editor", "bio": "Year, major, and a sentence about you.", "photo": "" },
+  { "group": "Design", "name": "Your name here", "role": "Design Director", "bio": "Year, major, and a sentence about you.", "photo": "" }
+]

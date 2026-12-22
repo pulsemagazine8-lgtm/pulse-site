@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Upload an issue | Pulse</title>
+<link rel="icon" href="assets/favicon.png"><link rel="stylesheet" href="styles.css">
+<style>main{max-width:620px}label{display:block;font-weight:600;margin-top:16px}input,textarea{width:100%;font:inherit;padding:9px;border:1px solid var(--line);border-radius:6px}button{font:inherit;margin-top:20px;cursor:pointer}small{color:var(--muted)}#msg{font-weight:600}</style>
+</head>
+<body>
+<main>
+<p><a href="index.html"><img src="assets/logo.png" alt="Pulse Medical Magazine" width="230"></a></p>
+<h2>Upload a new issue</h2>
+<p>For editors. You need a GitHub access token with write access to this site's repository (see the launch guide).</p>
+<form id="f">
+  <label for="owner">GitHub account or organization</label><input id="owner" required autocomplete="off">
+  <label for="repo">Repository name</label><input id="repo" required autocomplete="off">
+  <label for="token">Access token</label><input id="token" type="password" required autocomplete="off"><small>Sent only to GitHub. This page does not save it.</small>
+  <label for="title">Issue title</label><input id="title" required placeholder="Winter 2027">
+  <label for="date">Publication date</label><input id="date" type="date" required>
+  <label for="desc">Short description</label><textarea id="desc" rows="2"></textarea>
+  <label for="pdf">Issue PDF (25 MB or less)</label><input id="pdf" type="file" accept="application/pdf" required>
+  <button class="btn">Publish issue</button>
+</form>
+<p id="msg" role="status"></p>
+</main>
+<script>
+const $ = id => document.getElementById(id), say = t => $('msg').textContent = t;
+// Prefill on a github.io address
+if (location.hostname.endsWith('.github.io')) { $('owner').value = location.hostname.split('.')[0]; $('repo').value = location.pathname.split('/').filter(x => x && !x.endsWith('.html'))[0] || location.hostname; }
+const b64 = bytes => { let s = ''; for (let i = 0; i < bytes.length; i += 32768) s += String.fromCharCode(...bytes.subarray(i, i + 32768)); return btoa(s); };
+const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, '')), c => c.charCodeAt(0)));
+async function gh(path, body) {
+  const r = await fetch(`https://api.github.com/repos/${encodeURIComponent($('owner').value.trim())}/${encodeURIComponent($('repo').value.trim())}/contents/${path}`, {
+    method: body ? 'PUT' : 'GET', cache: 'no-store', body: body && JSON.stringify(body),
+    headers: { Authorization: 'Bearer ' + $('token').value.trim(), Accept: 'application/vnd.github+json' } });
+  if (!r.ok) throw new Error({ 401: 'GitHub rejected the token.', 403: 'The token does not have write access.', 404: 'Repository or file not found. Check the names and token access.', 409: 'Someone else saved at the same time. Try again.', 422: 'A file with this name already exists. Use a different title.' }[r.status] || 'GitHub error ' + r.status);
+  return r.json();
+}
+$('f').onsubmit = async e => {
+  e.preventDefault();
+  const button = e.target.querySelector('button'), file = $('pdf').files[0], title = $('title').value.trim();
+  if (file.size > 25 * 1024 * 1024) return say('That PDF is over 25 MB. Compress it and try again.');
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  if (String.fromCharCode(...bytes.subarray(0, 5)) !== '%PDF-') return say('That file is not a PDF.');
+  const id = (title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'issue') + '-' + $('date').value;
+  button.disabled = true;
+  try {
+    say('Checking access…');
+    const list = await gh('data/issues.json');
+    const issues = JSON.parse(unb64(list.content));
+    if (issues.some(i => i.id === id)) throw new Error('An issue with this title and date is already listed.');
+    const path = `issues/${id}.pdf`;
+    say('Uploading the PDF…');
+    // If an earlier attempt uploaded the PDF but did not list it, replace it.
+    const old = await gh(path).catch(() => null);
+    await gh(path, { message: 'Add ' + title, content: b64(bytes), sha: old?.sha });
+    say('Adding it to the site…');
+    issues.unshift({ id, title, date: $('date').value, description: $('desc').value.trim(), file: path });
+    await gh('data/issues.json', { message: 'List ' + title, sha: list.sha, content: b64(new TextEncoder().encode(JSON.stringify(issues, null, 2) + '\n')) });
+    say('Published. It will appear on the site in a few minutes.');
+  } catch (err) { say(err.message); }
+  button.disabled = false;
+};
+</script>
+</body>
+</html>

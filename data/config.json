@@ -1,0 +1,9 @@
+{
+  "contactEmail": "",
+  "roles": [
+    { "title": "Writer", "description": "Report and write articles on medicine, research and health.", "formUrl": "" },
+    { "title": "Editor", "description": "Shape drafts, check facts and sources, keep the voice consistent.", "formUrl": "" },
+    { "title": "Designer", "description": "Lay out issues and make illustrations and graphics.", "formUrl": "" },
+    { "title": "Web and Outreach", "description": "Run the website, social media and campus events.", "formUrl": "" }
+  ]
+}
