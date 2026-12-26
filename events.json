@@ -1,9 +1,1 @@
-{
-  "meetings": [
-    { "title": "Example: General body meeting", "date": "2027-01-14", "time": "6:00 PM", "location": "Location to be announced", "details": "Replace this with your real meeting." },
-    { "title": "Example: Writing workshop", "date": "2027-01-28", "time": "6:00 PM", "location": "Location to be announced", "details": "Bring a draft or an idea." }
-  ],
-  "updates": [
-    { "title": "Example update", "date": "2026-12-25", "text": "Share news here, such as a call for submissions or a new issue." }
-  ]
-}
+
